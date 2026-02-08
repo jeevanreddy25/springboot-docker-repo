@@ -1,0 +1,40 @@
+version: "3.8"
+
+services:
+  app:
+    image: student-docker-demo-app
+    build: .
+    container_name: springboot-docker-pcs
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mysql
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: springboot-docker-db
+      DB_USER: root
+      DB_PASSWORD: admin
+    networks:
+      - spring-docker-network
+
+  mysql:
+    image: mysql:8.0
+    container_name: mysql-db
+    environment:
+      MYSQL_DATABASE: springboot-docker-db
+      MY_SQL_ROOT_PASSWORD: admin
+    ports:
+      - "3306:3306"
+    volumes:
+      - my-app-data:/var/lib/mysql
+    networks:
+      - spring-docker-network
+
+
+volumes:
+  my-app-data:
+
+networks:
+  spring-docker-network:
+    driver: bridge
